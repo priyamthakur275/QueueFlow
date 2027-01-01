@@ -4,7 +4,6 @@ from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi import HTTPException as _HTTPException
 import asyncio
-import os
 import time
 from contextlib import asynccontextmanager
 
