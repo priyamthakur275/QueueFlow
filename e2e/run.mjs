@@ -67,7 +67,7 @@ try {
     for (let i = 1; i < 6; i++) {
       await days.nth(i).click();
       const slot = page.locator('button[aria-pressed]').filter({ hasText: /\d:\d\d/ }).first();
-      if (await slot.isVisible({ timeout: 4000 }).catch(() => false)) { await slot.click(); break; }
+      if (await slot.waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false)) { await slot.click(); break; }
     }
     await page.getByLabel("Note for the front desk (optional)").fill("E2E booking");
     await shot(page, "05-booking-review");
@@ -100,7 +100,7 @@ try {
       await days.nth(i).click();
       // Last slot of the day, so it can't overlap the cardiology visit booked earlier (overlaps are rejected).
       const slot = page.locator('button[aria-pressed]').filter({ hasText: /\d:\d\d/ }).last();
-      if (await slot.isVisible({ timeout: 4000 }).catch(() => false)) { await slot.click(); break; }
+      if (await slot.waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false)) { await slot.click(); break; }
     }
     await page.getByRole("button", { name: "Confirm booking" }).click();
     await page.waitForURL(/\/bookings\/QF-S-/);
