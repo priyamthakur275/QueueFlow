@@ -82,7 +82,8 @@ jobs:
       - run: docker build --build-arg VITE_API_URL="$VITE_API_URL" -t queueflow-frontend .
   compose-e2e:
     # Full stack in Docker plus the browser walkthrough (e2e/run.mjs).
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.56 has no browser build for newer Ubuntu images.
+    runs-on: ubuntu-24.04
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
