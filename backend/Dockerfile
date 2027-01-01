@@ -22,7 +22,7 @@ USER appuser
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --start-interval=3s --retries=3 \
         CMD curl -fsS http://127.0.0.1:${PORT:-8000}/api/health >/dev/null || exit 1
 
 # Migrations, admin bootstrap, optional seed and knowledge ingestion are all
