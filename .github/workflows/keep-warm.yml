@@ -6,5 +6,7 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - run: curl -fsS -m 60 https://queueflow-dvqt.onrender.com/api/health || curl -fsS -m 60 https://queueflow-dvqt.onrender.com/
+      # A sleeping free instance answers with an error until it has started, so retry while it wakes up.
+      - run: curl -fsS --max-time 60 --retry 8 --retry-delay 20 --retry-all-errors https://queueflow-dvqt.onrender.com/api/health
