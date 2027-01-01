@@ -62,8 +62,9 @@ def venue_document(venue: Venue) -> SourceDocument:
     if venue.description:
         lines += ["", venue.description]
     if venue.kind in (VenueKind.HOSPITAL, VenueKind.SHOP):
-        offerings = [o for o in venue.offerings if o.is_active]
-        providers = [p for p in venue.providers if p.is_active]
+        # Sorted, so the same venue always gives the same text and is not re-embedded for nothing.
+        offerings = sorted((o for o in venue.offerings if o.is_active), key=lambda o: (o.name, o.id))
+        providers = sorted((p for p in venue.providers if p.is_active), key=lambda p: (p.name, p.id))
         lines += ["", "## Services"]
         for o in offerings:
             spec = f" Specialization: {o.specialization.name}." if o.specialization else ""
@@ -72,7 +73,7 @@ def venue_document(venue: Venue) -> SourceDocument:
         if providers:
             lines += ["", "## Doctors" if venue.kind == VenueKind.HOSPITAL else "## Staff"]
             for p in providers:
-                served = ", ".join(o.name for o in p.offerings if o.is_active) or "no services assigned"
+                served = ", ".join(sorted(o.name for o in p.offerings if o.is_active)) or "no services assigned"
                 lines.append(f"- {p.name}{f', {p.title}' if p.title else ''}. Provides: {served}.")
         lines += ["", "## Booking policy",
                   f"Appointments can be booked up to {venue.booking_horizon_days} days ahead and at least "
@@ -80,7 +81,7 @@ def venue_document(venue: Venue) -> SourceDocument:
                   f"{venue.cancel_cutoff_minutes} minutes before the appointment."]
     else:
         lines += ["", "## Room types"]
-        for r in venue.room_types:
+        for r in sorted(venue.room_types, key=lambda r: (r.name, r.id)):
             if r.is_active:
                 lines.append(f"- {r.name}: up to {r.max_occupancy} guests, {_money(venue, r.nightly_rate)} per night "
                              f"before taxes. {r.amenities}. {r.description}".rstrip())
