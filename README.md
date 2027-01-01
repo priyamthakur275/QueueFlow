@@ -230,6 +230,6 @@ Payments are not processed (hotel totals and fees are payable at the venue). Ema
 ## 👤 Author
 
 **Priyam Thakur** · B.E. Computer Science & Engineering, B.M.S. College of Engineering, Bengaluru
-[GitHub](https://github.com/priyamthakur275) · [LinkedIn](https://linkedin.com/in/priyamthakur275) · [Email](mailto:priyamthakur275@gmail.com)
+[GitHub](https://github.com/priyamthakur275) · [LinkedIn](https://www.linkedin.com/in/priyam-thakur) · [Email](mailto:priyamthakur275@gmail.com)
 
 Licensed under the [MIT License](LICENSE).
